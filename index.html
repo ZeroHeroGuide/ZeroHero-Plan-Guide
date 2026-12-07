@@ -183,6 +183,24 @@ details.help div{padding-top:6px;display:flex;flex-direction:column;gap:6px}
 .simple b{display:block;font-family:var(--display);font-size:18px;color:var(--green);line-height:1.2}
 .simple span{font-size:14.5px}
 .links{display:flex;flex-direction:column;gap:10px}
+
+.build{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px;border-radius:20px;background:linear-gradient(180deg,#fff,var(--pink-soft));border:1.5px dashed var(--line)}
+.build h4{grid-column:1/-1;margin:0;font-family:var(--display);font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--pink)}
+.bt{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:12px 8px;border-radius:16px;background:#fff;border:1.5px solid var(--pink);box-shadow:0 8px 18px -12px rgba(236,0,140,.6)}
+.bt svg{width:64px;height:56px}
+.bt b{font-family:var(--display);font-weight:800;font-size:22px;color:var(--pink-deep);line-height:1.1}
+.bt span{font-size:12.5px;font-weight:600;color:var(--muted);line-height:1.2}
+.bt.empty{border:1.5px dashed #e2cbd8;box-shadow:none;background:transparent;opacity:.6}
+.bt.empty b{color:#c9b3c0}
+.bt.new{animation:popin .45s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes popin{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.bt.new{animation:none}}
+.bt b.sm2{font-size:16px}
+.bt .tlink{margin-top:4px;font-size:12.5px;font-weight:800;color:#fff;background:var(--pink);padding:3px 10px;border-radius:99px}
+#apps{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#apps label{flex-direction:column;align-items:flex-start;gap:2px;position:relative;padding-left:40px;font-size:14.5px}
+#apps label input{position:absolute;left:10px;top:50%;transform:translateY(-50%)}
+#apps label small{margin-left:0}
 </style>
 </head>
 <body>
@@ -218,11 +236,11 @@ details.help div{padding-top:6px;display:flex;flex-direction:column;gap:6px}
       <div class="win"><b class="sm">$1 a day</b><span>for using your battery, not the grid<br><strong class="when">6pm–9pm</strong></span></div>
       <div class="win o"><b>10c</b><span>per kWh you sell<br><strong class="when">6pm–9pm</strong></span></div>
     </div>
-    <p class="lead">4 quick questions. Then we show you what you can save.</p>
+    <p class="lead">2 quick steps. Then we show you what you can save.</p>
   </section>
 
   <section class="slide" data-id="usage">
-    <span class="eyebrow">Question 1 of 4</span>
+    <span class="eyebrow">Step 1 of 2 · Your home</span>
     <h2>How much power does your home use a day?</h2>
     <div class="q">
       <div class="inrow"><input id="usage" type="number" inputmode="decimal" min="1" max="200" step="0.1" placeholder="e.g. 18" aria-label="Daily usage in kWh"><span class="unit">kWh a day</span></div>
@@ -235,12 +253,15 @@ details.help div{padding-top:6px;display:flex;flex-direction:column;gap:6px}
     </div>
     <p class="small">It's on your power bill as "average daily usage".</p>
     <div class="note"><strong>⚠ Heads up:</strong> heating in winter and cooling in summer can make this much higher.</div>
+      <div class="build" aria-live="polite"></div>
   </section>
 
   <section class="slide" data-id="battery">
-    <span class="eyebrow">Question 2 of 4</span>
-    <h2>How big is your battery?</h2>
+    <span class="eyebrow">Step 2 of 2 · Your battery</span>
+    <h2>Tell us about your <span class="hl">battery</span></h2>
+    <p class="small">You'll find these in your battery's app or on your installer's invoice.</p>
     <div class="q">
+      <label for="bsize">How big is your battery?</label>
       <div class="inrow"><input id="bsize" type="number" inputmode="decimal" min="1" max="200" step="0.1" placeholder="e.g. 13.5" aria-label="Battery size in kWh"><span class="unit">kWh</span></div>
       <div class="picks">
         <button type="button" data-set="bsize" data-val="5">5</button>
@@ -251,53 +272,34 @@ details.help div{padding-top:6px;display:flex;flex-direction:column;gap:6px}
       </div>
       <p class="err" id="e-bsize" hidden>Enter a number, or tap a size.</p>
     </div>
-    <p class="small">It's in your battery's app or on your installer's invoice.</p>
     <div class="ans" id="a-battery" hidden></div>
-  </section>
-
-  <section class="slide" data-id="brand">
-    <span class="eyebrow">Question 3 of 4</span>
-    <h2>What brand is your battery?</h2>
-    <select id="brand" aria-label="Battery brand">
+    <div class="q">
+      <label for="brand">What brand is it?</label>
+  <select id="brand" aria-label="Battery brand">
       <option value="">Choose your brand</option>
       <option>AlphaESS</option><option>Anker</option><option>FoxESS</option><option>Neovolt</option><option>Redback</option><option>SAJ</option><option>Sigenergy</option><option>SolaX</option><option>Solis + Dyness</option><option>Sungrow</option><option>WHES (eCactus)</option>
       <option value="other">Another brand</option>
       <option value="unsure">Not sure</option>
     </select>
+    </div>
     <div class="ans" id="a-brand" hidden></div>
-  </section>
-
-  <section class="slide" data-id="output">
-    <span class="eyebrow">Question 4 of 4</span>
-    <h2>How much power can your battery give <span class="hl">at once</span>?</h2>
-    <svg class="diagram" viewBox="0 0 320 130" role="img" aria-label="A battery is like a water tank: its size is how much it holds, its output is how fast it gives power">
-      <rect x="30" y="20" width="90" height="96" rx="12" fill="#fff" stroke="#2a1622" stroke-width="4"/>
-      <rect x="34" y="52" width="82" height="60" rx="8" fill="#fde3f2"/>
-      <path d="M34 56 q20 -8 41 0 t41 0" fill="none" stroke="#ec008c" stroke-width="3"/>
-      <rect x="120" y="92" width="44" height="14" fill="#2a1622"/>
-      <rect x="156" y="84" width="14" height="30" rx="3" fill="#ec008c"/>
-      <path d="M163 114 q-4 10 0 14 q4 -4 0 -14z" fill="#fbae47"/>
-      <text x="75" y="44" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="800" font-size="15" fill="#2a1622">Size</text>
-      <text x="186" y="40" font-family="Rubik,sans-serif" font-weight="800" font-size="15" fill="#ec008c">kWh = the tank</text>
-      <text x="186" y="58" font-family="Figtree,sans-serif" font-weight="600" font-size="12" fill="#6f5a66">how much it holds</text>
-      <text x="186" y="92" font-family="Rubik,sans-serif" font-weight="800" font-size="15" fill="#ec008c">kW = the tap</text>
-      <text x="186" y="110" font-family="Figtree,sans-serif" font-weight="600" font-size="12" fill="#6f5a66">how fast it gives power</text>
-    </svg>
     <div class="q">
+      <label for="kw">How much power can it give at once?</label>
       <div class="inrow"><input id="kw" type="number" inputmode="decimal" min="0.5" max="50" step="0.1" placeholder="e.g. 5" aria-label="Battery output in kW"><span class="unit">kW</span></div>
       <span class="ql">What's on at the same time in the evening?</span>
       <div class="checks" id="apps">
         <label><input type="checkbox" value="2.4">Oven<small>2.4 kW</small></label>
         <label><input type="checkbox" value="3">Cooktop<small>3 kW</small></label>
         <label><input type="checkbox" value="2.2">Kettle<small>2.2 kW</small></label>
-        <label><input type="checkbox" value="2.5">Air con or heater<small>2.5 kW</small></label>
+        <label><input type="checkbox" value="2.5">Air con/heater<small>2.5 kW</small></label>
         <label><input type="checkbox" value="2.4">Dryer<small>2.4 kW</small></label>
         <label><input type="checkbox" value="7">Car charger<small>7 kW</small></label>
-        <label><input type="checkbox" value="0.5" checked>Lights, TV, fridge<small>0.5 kW</small></label>
+        <label><input type="checkbox" value="0.5" checked>Lights &amp; TV<small>0.5 kW</small></label>
       </div>
     </div>
-    <p class="small">Output is in your battery's app as "rated power". Appliance figures are typical.</p>
+    <p class="small">Output is often called "rated power". Appliance figures are typical.</p>
     <div class="ans" id="a-output" hidden></div>
+    <div class="build" aria-live="polite"></div>
   </section>
 
   <section class="slide" data-id="earn">
@@ -308,9 +310,10 @@ details.help div{padding-top:6px;display:flex;flex-direction:column;gap:6px}
       <p>Charge your battery and run big jobs (washing, dishes, pool pump) for free. Up to 50 kWh a day.</p>
     </div></details>
     <details class="more"><summary><span class="ic">💵</span><span>$1 a day, 6pm–9pm<small class="amt">Up to $365 a year</small></span></summary><div class="more-body">
-      <p>Your battery runs your home from 6pm to 9pm, we pay you $1. Automatic.</p><p>A small trickle from the grid is OK. You still get your $1.</p>
+      <p>Your battery runs your home from 6pm to 9pm, we pay you $1. Automatic.</p><p>A small trickle from the grid is OK: <strong>less than 30 watt-hours (0.03 kWh) each hour</strong>. You still get your $1.</p>
     </div></details>
-    <details class="more"><summary><span class="ic">📤</span><span>Sell spare power, 6pm–9pm<small class="amt" id="sell-sum">10c per kWh</small></span></summary><div class="more-body">
+    <details class="more" open><summary><span class="ic">📤</span><span>Sell spare power, 6pm–9pm<small class="amt" id="sell-sum">10c per kWh</small></span></summary><div class="more-body">
+      <p><strong>You choose how much to sell</strong>, and you can change it any time in your battery's app. Slide to see what you could earn.</p>
       <label for="sell" class="ql">How much would you sell a day? <span id="sell-v"></span></label>
       <input id="sell" type="range" min="0" max="15" step="0.5" value="0">
       <p class="sellout" id="sell-out"></p>
@@ -390,6 +393,25 @@ var appBoxes=[].slice.call(document.querySelectorAll('#apps input'));
 if(S.apps)appBoxes.forEach(function(c,i){c.checked=!!S.apps[i]});
 appBoxes.forEach(function(c){c.addEventListener('change',function(){S.apps=appBoxes.map(function(x){return x.checked});save();update()})});
 
+
+var ICON={
+ home:function(on){return '<svg viewBox="0 0 64 56"><polygon points="8,26 32,6 56,26" fill="'+(on?'#2a1622':'#e2cbd8')+'"/><rect x="14" y="25" width="36" height="27" rx="3" fill="#fff" stroke="'+(on?'#2a1622':'#e2cbd8')+'" stroke-width="3.5"/><rect x="27" y="35" width="10" height="17" fill="'+(on?'#ec008c':'#e2cbd8')+'"/><g fill="'+(on?'#ec008c':'#e2cbd8')+'"><polygon points="20,20 26,15 32,15 26,20"/><polygon points="30,20 36,15 42,15 36,20"/></g></svg>'},
+ bat:function(on,pct){pct=Math.max(0,Math.min(1,pct||0));var h=Math.round(36*pct);return '<svg viewBox="0 0 64 56"><rect x="24" y="2" width="16" height="6" rx="2" fill="'+(on?'#2a1622':'#e2cbd8')+'"/><rect x="16" y="7" width="32" height="46" rx="7" fill="#fff" stroke="'+(on?'#2a1622':'#e2cbd8')+'" stroke-width="3.5"/>'+(on?'<rect x="21" y="'+(48-h)+'" width="22" height="'+h+'" rx="3" fill="'+(pct>=1?'#ec008c':'#fbae47')+'"/>':'')+'</svg>'},
+ app:function(on){return '<svg viewBox="0 0 64 56"><rect x="18" y="3" width="28" height="50" rx="6" fill="#fff" stroke="'+(on?'#2a1622':'#e2cbd8')+'" stroke-width="3.5"/><circle cx="32" cy="27" r="9" fill="'+(on?'#ec008c':'#e2cbd8')+'"/><path d="M33 20l-5 8h5l-2 7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="27" y="45" width="10" height="3" rx="1.5" fill="'+(on?'#2a1622':'#e2cbd8')+'"/></svg>'},
+ kw:function(on,ok,f){f=Math.max(0.05,Math.min(1,f||0));var c=on?(ok===false?'#fbae47':'#ec008c'):'#e2cbd8',a=Math.PI*(1-f),x=32+24*Math.cos(a),y=46-24*Math.sin(a);return '<svg viewBox="0 0 64 56"><path d="M8 46 A24 24 0 0 1 56 46" fill="none" stroke="#f0dbe7" stroke-width="8" stroke-linecap="round"/>'+(on?'<path d="M8 46 A24 24 0 0 1 '+x.toFixed(1)+' '+y.toFixed(1)+'" fill="none" stroke="'+c+'" stroke-width="8" stroke-linecap="round"/>':'')+'<path d="M35 14l-9 16h8l-4 14" fill="none" stroke="'+(on?'#2a1622':'#e2cbd8')+'" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'}
+};
+var shown={};
+function tile(key,on,icon,val,label){var cls='bt'+(on?'':' empty')+(on&&!shown[key]?' new':'');return '<div class="bt'+cls.slice(2)+'">'+icon+'<b>'+(on?val:'?')+'</b><span>'+label+'</span></div>'}
+function drawBuild(u,b,kw,load,fit){
+  var pct=b&&u?b/fit:0,isV=VPP_BRANDS.indexOf(S.brand)>=0,own=S.brand==='other'||S.brand==='unsure';
+  var h='<h4>Your home on ZeroHero</h4>'+
+   tile('u',!!u,ICON.home(!!u),u?f1(u)+' kWh':'','your home needs a day')+
+   tile('b',!!b,ICON.bat(!!b,pct),b?f1(b)+' kWh':'',b&&u?(pct>=1?'battery: enough for the night':'battery storage'):'battery storage')+
+   (own?'<a class="bt" href="'+L.sched+'" target="_blank" rel="noopener" style="text-decoration:none">'+ICON.app(true)+'<b class="sm2">Manufacturer\'s app</b><span>all 3 main savings</span><span class="tlink">Setup guides ›</span></a>':tile('br',!!S.brand,ICON.app(!!S.brand),isV?'GloBird\'s app':'', S.brand?S.brand+' · all features':'battery app'))+
+   tile('k',!!kw,ICON.kw(!!kw,kw?load<=kw:null,kw?load/kw:0),kw?f1(kw)+' kW':'',kw?'Your battery gives up to '+f1(kw)+' kW. You need about '+f1(load)+' kW at once'+(load>kw?'. Run one at a time.':'.'):'battery output');
+  [].forEach.call(document.querySelectorAll('.build'),function(el){el.innerHTML=h});
+  shown.u=!!u;shown.b=!!b;shown.br=!!S.brand;shown.k=!!kw;
+}
 function update(){
   var u=num('usage'),b=num('bsize'),kw=num('kw'),sup=num('supply'),rate=num('rate'),a,isVpp=VPP_BRANDS.indexOf(S.brand)>=0,own=S.brand==='other'||S.brand==='unsure';
   var spare=null,fit=null,small=false;
@@ -402,7 +424,7 @@ function update(){
   /* brand */
   a=$('a-brand');
   if(isVpp)show(a,'<p class="say">Good news! '+S.brand+' works with GloBird\'s app.</p><p>You get every feature, including Critical Events.</p><p>👉 We\'ll show you how to set it up at the end of this guide.</p>');
-  else if(own)show(a,'<p class="say">No problem! You still get all 3 main savings.</p><p>You only miss Critical Events, a small bonus.</p><p>After you sign up, set your battery\'s timer in its own app. Our <a class="ext" href="'+L.sched+'" target="_blank" rel="noopener">guides</a> cover many brands, or ask your installer or battery maker. We\'ll link them at the end of this guide.</p>');
+  else if(own)show(a,'<p class="say">No problem! You still get all 3 main savings.</p><p>You only miss Critical Events, a small bonus. We\'ll show you how to set it up at the end.</p>');
   else a.hidden=true;
   /* output */
   var load=appBoxes.reduce(function(s,c){return s+(c.checked?parseFloat(c.value):0)},0);
@@ -415,7 +437,7 @@ function update(){
   var sell=parseFloat($('sell').value)||0,sellYear=sell*0.10*365,earn=365+sellYear;
   $('sell-v').textContent='· '+f1(sell)+' kWh';
   $('sell-out').textContent='About '+money(sellYear)+' a year';
-  $('sell-sum').textContent=sell>0?'About '+money(sellYear)+' a year':'10c per kWh';
+  $('sell-sum').textContent='You choose how much · '+(sell>0?'About '+money(sellYear)+' a year':'10c per kWh');
   var w=$('sell-warn');
   if(spare!=null&&sell>spare+0.01){w.textContent='💡 Keep some for tonight. Try '+f1(Math.floor(spare*2)/2)+' kWh or less.';w.hidden=false}else w.hidden=true;
   $('earn-total').textContent=money(earn);
@@ -433,8 +455,9 @@ function update(){
   else{$('cost-big').hidden=true;$('ledger').hidden=true}
   /* links */
   var h='';
-  if(!own)h+=link(L.vpp,'Step 1 · Bind your battery','Join our VPP in GloBird\'s app')+link(L.app,'Step 2 · Watch the setup video','Set your times in our app');
-  if(!isVpp)h+=link(L.sched,(own?'':'Using your battery\'s own app? · ')+'Set your timer','Step-by-step guides for many brands');
+  if(!own)h+=link(L.vpp,'Step 1 · Bind your battery','Join our VPP in GloBird\'s app')+link(L.app,'Step 2 · Watch the setup video','Set your times in GloBird\'s app');
+  if(!isVpp)h+=link(L.sched,(own?'':'Using the manufacturer\'s app? · ')+'Set your timer','Step-by-step guides for many brands');
+  drawBuild(u,b,kw,load,fit||Math.ceil((u||0)*16/24)||1);
   $('links').innerHTML='<div class="links">'+h+'</div>';
 }
 
