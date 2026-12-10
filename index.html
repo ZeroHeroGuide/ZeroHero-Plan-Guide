@@ -222,6 +222,26 @@ details.help div{padding-top:6px;display:flex;flex-direction:column;gap:6px}
 .grp{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:18px;border:1.5px solid var(--line)}
 .grp.mine{border:2.5px solid var(--green);background:var(--green-soft)}
 .grp h4{margin:0;font-family:var(--display);font-size:15px}
+
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:40;justify-content:center;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid var(--line);box-shadow:0 -10px 24px -14px rgba(184,0,109,.45)}
+.nav .btn-primary{max-width:380px;font-size:18px;min-height:56px;animation:nudge 2.4s ease-in-out infinite}
+.nav .btn-ghost{flex:none}
+.wrap{padding-bottom:110px}
+@keyframes nudge{0%,100%{box-shadow:0 0 0 0 rgba(236,0,140,.45)}50%{box-shadow:0 0 0 8px rgba(236,0,140,0)}}
+@media (prefers-reduced-motion:reduce){.nav .btn-primary{animation:none}}
+.build > :nth-child(4){grid-column:1/-1}
+.change{appearance:none;border:1.5px solid var(--green);background:#fff;color:var(--green);font:inherit;font-weight:700;font-size:14px;padding:5px 12px;border-radius:99px;cursor:pointer}
+.vppq{appearance:none;cursor:pointer;text-align:left;font:inherit;display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:center;padding:14px;border-radius:16px;border:2px dashed var(--pink);background:var(--pink-soft);color:var(--ink);font-family:var(--display);font-weight:700;font-size:16px}
+.vppq .ic{width:38px;height:38px;border-radius:12px;background:#fff;display:grid;place-items:center;font-size:20px}
+.vppq small{display:block;font-family:var(--body);font-weight:600;font-size:13px;color:var(--pink-deep);margin-top:2px}
+.cmp{border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:14.5px}
+.cr{display:grid;grid-template-columns:1fr 70px 70px;gap:6px;align-items:center;padding:9px 12px;border-top:1px solid var(--line)}
+.cr:first-child{border-top:0}
+.cr.ch{background:var(--pink-soft);font-family:var(--display);font-weight:700;font-size:12.5px;color:var(--pink-deep);text-align:center}
+.cr .y,.cr .n{justify-self:center;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px}
+.cr .y{background:var(--pink);color:#fff}.cr .n{background:var(--line);color:var(--muted)}
+.cr.hl2{background:var(--green-soft)}.cr.hl2 .y{background:var(--green)}
+.mcard{max-height:90vh;overflow:auto}
 </style>
 </head>
 <body>
@@ -259,13 +279,16 @@ details.help div{padding-top:6px;display:flex;flex-direction:column;gap:6px}
       <li><i>⚡</i><span><b>Critical Events bonus</b>$1 per kWh, if you bind your battery</span></li>
       <li><i>✅</i><span><b>Free to join</b>No lock-in, no exit fees</span></li>
     </ul>
-    <p class="lead">2 quick steps. Then we show you what you can save.</p>
+    <p class="lead">A few quick questions, then we show you how to get the most from it.</p>
+    <button type="button" class="vppq" id="vppOpen"><span class="ic">🔗</span><span>Do I need to bind my battery to a Virtual Power Plant (VPP)?<small>Tap to see the difference</small></span></button>
+    <p class="note pink" style="text-align:center">👇 Tap the pink <strong>Next</strong> button at the bottom of your screen to move along.</p>
   </section>
 
-  <section class="slide" data-id="usage">
-    <span class="eyebrow">Step 1 of 2 · Your home</span>
-    <h2>How much power does your home use a day?</h2>
+  <section class="slide" data-id="home">
+    <span class="eyebrow">Your home and battery</span>
+    <h2>Tell us about your <span class="hl">home and battery</span></h2>
     <div class="q">
+      <label for="usage">How much power does your home use a day?</label>
       <div class="inrow"><input id="usage" type="number" inputmode="decimal" min="1" max="200" step="0.1" placeholder="e.g. 18" aria-label="Daily usage in kWh"><span class="unit">kWh a day</span></div>
       <div class="picks">
         <button type="button" data-set="usage" data-val="10">Small · 10</button>
@@ -273,17 +296,11 @@ details.help div{padding-top:6px;display:flex;flex-direction:column;gap:6px}
         <button type="button" data-set="usage" data-val="28">Large · 28</button>
       </div>
       <p class="err" id="e-usage" hidden>Enter a number, or tap a size.</p>
+      <p class="small" style="color:var(--ink)">📄 Check your recent energy bills for "average daily usage".</p>
     </div>
-    <p class="small">It's on your power bill as "average daily usage".</p>
-    <div class="note"><strong>⚠ Heads up:</strong> heating in winter and cooling in summer can make this much higher.</div>
-      <div class="build" aria-live="polite"></div>
-  </section>
-
-  <section class="slide" data-id="battery">
-    <span class="eyebrow">Step 2 of 2 · Your battery</span>
-    <h2>Tell us about your <span class="hl">battery</span></h2>
+    <div class="note"><strong>⚠ Heads up:</strong> heating and cooling can push this much higher in winter and summer.</div>
     <div class="q">
-      <label for="bsize">Battery size</label>
+      <label for="bsize">How much can your battery hold?</label>
       <div class="inrow"><input id="bsize" type="number" inputmode="decimal" min="1" max="200" step="0.1" placeholder="e.g. 13.5" aria-label="Battery size in kWh"><span class="unit">kWh</span></div>
       <div class="picks">
         <button type="button" data-set="bsize" data-val="5">5</button>
@@ -296,8 +313,8 @@ details.help div{padding-top:6px;display:flex;flex-direction:column;gap:6px}
     </div>
     <div class="ans" id="a-battery" hidden></div>
     <div class="q">
-      <label for="brand">Brand</label>
-  <select id="brand" aria-label="Battery brand">
+      <label for="brand">Battery brand</label>
+      <select id="brand" aria-label="Battery brand">
       <option value="">Choose your brand</option>
       <option>AlphaESS</option><option>Anker</option><option>FoxESS</option><option>Neovolt</option><option>Redback</option><option>SAJ</option><option>Sigenergy</option><option>SolaX</option><option>Solis + Dyness</option><option>Sungrow</option><option>WHES (eCactus)</option>
       <option value="other">Another brand</option>
@@ -305,8 +322,9 @@ details.help div{padding-top:6px;display:flex;flex-direction:column;gap:6px}
     </select>
     </div>
     <div class="ans" id="a-brand" hidden></div>
-    <details class="more"><summary><span class="ic">🍼</span><span>What's battery output (kW)?</span></summary><div class="more-body">
-      <p><strong>Think of a water bottle.</strong> The size (kWh) is how much it holds. The output (kW) is the neck: your inverter. The bigger the neck, the more power flows out at once, to your home, the grid, or both.</p>
+    <div class="build" aria-live="polite"></div>
+    <h3>What's battery output?</h3>
+    <p>Think of your battery as a <strong>water bottle</strong>. The bottle is your <strong>battery capacity</strong> (kWh), how much it holds. The neck is your <strong>battery output</strong> (kW), how much power can flow out at once to your home and the grid.</p>
     <svg class="diagram" viewBox="0 0 320 178" role="img" aria-label="Your battery is like a water bottle. The size is how much it holds. The output, the inverter, is the neck: it sends power to your home first, then the grid.">
       <rect x="22" y="52" width="86" height="90" rx="16" fill="#fff" stroke="#2a1622" stroke-width="4"/>
       <rect x="27" y="78" width="76" height="59" rx="11" fill="#fde3f2"/>
@@ -319,26 +337,10 @@ details.help div{padding-top:6px;display:flex;flex-direction:column;gap:6px}
       <text x="184" y="25" font-family="Rubik,sans-serif" font-weight="800" font-size="14" fill="#2a1622">🏠 Home first</text>
       <text x="184" y="96" font-family="Rubik,sans-serif" font-weight="800" font-size="14" fill="#8a4f00">⚡ Grid second</text>
       <text x="184" y="112" font-family="Figtree,sans-serif" font-weight="600" font-size="11.5" fill="#6f5a66">what home doesn't use</text>
-      <text x="10" y="172" font-family="Rubik,sans-serif" font-weight="800" font-size="13" fill="#ec008c">Neck = output (kW), your inverter</text>
-      <text x="10" y="156" font-family="Rubik,sans-serif" font-weight="800" font-size="13" fill="#b8006d">Bottle = size (kWh)</text>
+      <text x="10" y="172" font-family="Rubik,sans-serif" font-weight="800" font-size="13" fill="#ec008c">Neck = battery output (kW)</text>
+      <text x="10" y="156" font-family="Rubik,sans-serif" font-weight="800" font-size="13" fill="#b8006d">Bottle = battery capacity (kWh)</text>
     </svg>
-    </div></details>
-    <div class="q">
-      <label for="kw">Battery output (in its app as "rated power")</label>
-      <div class="inrow"><input id="kw" type="number" inputmode="decimal" min="0.5" max="50" step="0.1" placeholder="e.g. 5" aria-label="Battery output in kW"><span class="unit">kW</span></div>
-      <span class="ql">Tap what's on together in the evening</span>
-      <div class="checks" id="apps">
-        <label><input type="checkbox" value="2.4">Oven<small>2.4 kW</small></label>
-        <label><input type="checkbox" value="3">Cooktop<small>3 kW</small></label>
-        <label><input type="checkbox" value="2.2">Kettle<small>2.2 kW</small></label>
-        <label><input type="checkbox" value="2.5">Air con/heater<small>2.5 kW</small></label>
-        <label><input type="checkbox" value="2.4">Dryer<small>2.4 kW</small></label>
-        <label><input type="checkbox" value="7">Car charger<small>7 kW</small></label>
-        <label><input type="checkbox" value="0.5">Lights &amp; TV<small>0.5 kW</small></label>
-      </div>
-    </div>
-    <div class="ans" id="a-output" hidden></div>
-    <div class="build" aria-live="polite"></div>
+    <p class="note pink">🔧 <strong>Not sure of your battery's output?</strong> Check with your installer.</p>
   </section>
 
   <section class="slide" data-id="earn">
@@ -376,38 +378,24 @@ details.help div{padding-top:6px;display:flex;flex-direction:column;gap:6px}
     <p class="note pink">👉 <strong>Setting this up is easy.</strong> We'll show you how to program your battery to sell at the end of this guide.</p>
   </section>
 
-  <section class="slide" data-id="costs">
-    <span class="eyebrow">Savings and costs</span>
-    <h2>Your <span class="hl">savings and costs</span></h2>
-    <div class="simple"><span class="ic2">🔋</span><div><b>Battery runs your home = no usage charges</b><span>Usage rates only apply to power you buy from the grid.</span></div></div>
-
-    <details class="more"><summary><span class="ic">☀️</span><span>Free power, 12pm–3pm<small class="amt">Fill your battery for $0</small></span></summary><div class="more-body">
-      <p>Charge your battery and run big jobs (washing, dishes, pool pump) for free. Up to 50 kWh a day.</p>
-    </div></details>
-    <details class="more"><summary><span class="ic">💵</span><span>$1 a day, 6pm–9pm<small class="amt">Up to $365 a year</small></span></summary><div class="more-body">
-      <p>Your battery runs your home from 6pm to 9pm, we pay you $1. Automatic.</p><p>A small trickle from the grid is OK: <strong>less than 30 watt-hours (0.03 kWh) each hour</strong>. You still get your $1.</p>
-    </div></details>
-
-    <details class="more"><summary><span class="ic">⚡</span><span>Critical Events bonus<small class="amt">Only if you bind your battery</small></span></summary><div class="more-body">
-      <p>Rare price spikes: earn $1 per kWh to sell, 5c per kWh to charge. Needs GloBird's app.</p>
-    </div></details>
-    <p class="sellhead" style="text-align:center">Your earnings: <span id="earn-total">$365</span> a year <span class="small">($1 a day + selling)</span></p>
-    <div class="q">
-      <label for="supply">Daily supply charge in your quote</label>
-      <div class="inrow"><input id="supply" type="number" inputmode="decimal" min="0" max="500" step="0.01" placeholder="e.g. 110"><span class="unit">c a day</span></div>
-      <label for="rate">Peak usage rate in your quote</label>
-      <div class="inrow"><input id="rate" type="number" inputmode="decimal" min="0" max="200" step="0.01" placeholder="e.g. 45"><span class="unit">c / kWh</span></div>
-      <p class="small">Cents or dollars both work (45 or 0.45).</p>
-    </div>
-    <div class="bigsave" id="cost-big" hidden><small id="cost-lbl"></small><b id="cost-val"></b><span id="cost-sub"></span></div>
-    <div class="ledger" id="ledger" hidden></div>
-    <p class="small" id="cost-note">Supply charge, plus a small grid trickle (0.3 kWh a day), minus your earnings. An estimate, not a quote.</p>
-    <p class="sellwarn"><strong>⚠ Your yearly cost will go up if you buy grid power</strong>, for example if your battery runs flat, you go over its output, or you sell too much.</p>
-    <h3>Keep it that way</h3>
+  <section class="slide" data-id="benefits">
+    <span class="eyebrow">Your benefits</span>
+    <h2>What you <span class="hl">get</span> with ZeroHero</h2>
+    <ul class="tips feat">
+      <li><i>☀️</i><span><b>Free power, 12pm–3pm</b>Fill your battery and run big jobs for $0</span></li>
+      <li><i>💵</i><span><b>$1 a day, 6pm–9pm</b>Up to $365 a year when your battery runs your home</span></li>
+      <li><i>📤</i><span><b>Sell at 10c, 6pm–9pm</b>Up to 15 kWh a day, you choose how much</span></li>
+      <li id="ce-item"><i>⚡</i><span><b>Critical Events bonus</b>$1 per kWh to sell, if you bind your battery</span></li>
+    </ul>
+    <div class="simple"><span class="ic2">📱</span><div><b>Track it all in GloBird's app</b><span>See your free power, $1 a day credits and selling, all in one place.</span></div></div>
+    <div class="simple" style="background:var(--bg);border-color:var(--line)"><span class="ic2">🔗</span><div><b style="color:var(--ink)">Joining our VPP is optional</b><span>Bind your battery or not. You can change your mind any time while you're with us.</span></div></div>
+    <h3>Tips to get your $1 every day</h3>
     <ul class="tips">
-      <li><i>🔋</i><span>Fill your battery free, 12pm–3pm</span></li>
-      <li><i>🧺</i><span>Run big jobs at midday</span></li>
-      <li><i>🍳</i><span>Evening: one big appliance at a time</span></li>
+      <li><i>🔋</i><span><b>Fill up for free</b>Charge your battery to 100% from 12pm to 3pm.</span></li>
+      <li><i>🧺</i><span><b>Big jobs at midday</b>Washing, drying and dishes while power is free.</span></li>
+      <li><i>🏠</i><span><b>Home first, then grid</b>When your battery discharges, your home gets power first and the rest goes to the grid. If your home uses a lot, sell less.</span></li>
+      <li><i>🍳</i><span><b>One big appliance at a time</b>So your home doesn't need more than your battery can give.</span></li>
+      <li><i>💧</i><span><b>A small trickle is OK</b>Less than 30 watt-hours (0.03 kWh) an hour from the grid still earns your $1.</span></li>
     </ul>
   </section>
 
@@ -421,6 +409,12 @@ details.help div{padding-top:6px;display:flex;flex-direction:column;gap:6px}
     <p class="small">Free to join. No lock-in, no exit fees. Your power stays on.</p>
     <h3>After you sign up: set up your battery</h3>
     <div id="links"></div>
+    <h3>Quick answers</h3>
+    <details class="more"><summary><span class="ic">❓</span><span>Why does my quote show high prices?</span></summary><div class="more-body"><p>Those prices only apply to power you <strong>buy from the grid</strong>. Your battery runs your home, so you buy almost none. That's why you don't need to compare bills.</p></div></details>
+    <details class="more"><summary><span class="ic">❓</span><span>Do I need to do anything to get $1 a day?</span></summary><div class="more-body"><p>No. If your battery runs your home from 6pm to 9pm, you get it automatically.</p></div></details>
+    <details class="more"><summary><span class="ic">❓</span><span>How do I get the free power?</span></summary><div class="more-body"><p>Set your battery to charge from the grid 12pm–3pm. The setup links above show you how.</p></div></details>
+    <details class="more"><summary><span class="ic">❓</span><span>When would I pay more?</span></summary><div class="more-body"><p>Only if you buy grid power: your battery runs flat, too many big appliances run at once, or you sell too much.</p></div></details>
+    <details class="more"><summary><span class="ic">❓</span><span>My battery or its app isn't working</span></summary><div class="more-body"><p>Contact your battery maker or installer first. They handle battery and app problems.</p></div></details>
     <details class="more"><summary><span class="ic">🤝</span><span>Who does what<small class="amt">Battery or app issue? Call your battery maker first</small></span></summary><div class="more-body">
       <ul class="tips">
         <li><i>🙋</i><span><b>You</b>Manage your usage and set your battery's timer to get the most from the plan.</span></li>
@@ -433,6 +427,20 @@ details.help div{padding-top:6px;display:flex;flex-direction:column;gap:6px}
   </section>
 
   </div>
+  <div class="modal" id="vppModal" hidden role="dialog" aria-modal="true" aria-labelledby="vpp-title"><div class="mcard">
+    <p class="say" id="vpp-title" style="color:var(--ink)">No, binding is optional</p>
+    <div class="cmp">
+      <div class="cr ch"><span></span><span>Bind to VPP</span><span>Don't bind</span></div>
+      <div class="cr"><span>Free power 12pm–3pm</span><span class="y">✓</span><span class="y">✓</span></div>
+      <div class="cr"><span>$1 a day, 6pm–9pm</span><span class="y">✓</span><span class="y">✓</span></div>
+      <div class="cr"><span>Sell at 10c, 6pm–9pm</span><span class="y">✓</span><span class="y">✓</span></div>
+      <div class="cr"><span>We manage it for you (Auto mode)</span><span class="y">✓</span><span class="n">✕</span></div>
+      <div class="cr"><span>Critical Events bonus</span><span class="y">✓</span><span class="n">✕</span></div>
+      <div class="cr hl2"><span><b>You keep full control</b></span><span class="y">✓</span><span class="y">✓</span></div>
+    </div>
+    <p class="simple" style="display:block"><b>You're in full control at all times.</b> Bound or not, you can change your settings, or change your mind, whenever you like.</p>
+    <button type="button" class="btn btn-primary" id="vppClose">Got it</button>
+  </div></div>
   <div class="modal" id="bindModal" hidden role="dialog" aria-modal="true" aria-labelledby="bm-title"><div class="mcard">
     <p class="say" id="bm-title"></p>
     <p><strong>How would you like to run your battery?</strong></p>
@@ -463,9 +471,13 @@ function money(n){return '$'+Math.round(Math.abs(n)).toLocaleString('en-AU')}
 function show(el,html,warn){el.innerHTML=html;el.hidden=false;el.classList.toggle('warn',!!warn)}
 function link(href,title,sub){return '<a class="linkbtn" href="'+href+'" target="_blank" rel="noopener"><b>'+title+'</b>'+sub+'</a>'}
 
-['usage','bsize','kw','supply','rate'].forEach(function(id){if(S[id]!=null)$(id).value=S[id];$(id).addEventListener('input',function(){S[id]=$(id).value;save();update()})});
+['usage','bsize'].forEach(function(id){if(S[id]!=null)$(id).value=S[id];$(id).addEventListener('input',function(){$('e-'+id).hidden=true;S[id]=$(id).value;save();update()})});
 if(S.brand)$('brand').value=S.brand;
 $('brand').addEventListener('change',function(){S.brand=this.value;S.bind=null;save();update();if(VPP_BRANDS.indexOf(S.brand)>=0)openBind()});
+$('vppOpen').addEventListener('click',function(){$('vppModal').hidden=false;$('vppClose').focus()});
+$('vppClose').addEventListener('click',function(){$('vppModal').hidden=true});
+$('vppModal').addEventListener('click',function(e){if(e.target===this)this.hidden=true});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')$('vppModal').hidden=true});
 function openBind(){$('bm-title').textContent='Good news! '+S.brand+' works with GloBird\'s app.';$('bindModal').hidden=false;var c=document.querySelector('[data-bind="'+(S.bind||'yes')+'"]');if(c)c.focus()}
 [].forEach.call(document.querySelectorAll('[data-bind]'),function(btn){btn.addEventListener('click',function(){S.bind=btn.dataset.bind;$('bindModal').hidden=true;update()})});
 $('bindModal').addEventListener('click',function(e){if(e.target===this){if(!S.bind)S.bind='yes';this.hidden=true;update()}});
@@ -473,9 +485,6 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('bindMod
 if(S.sell!=null)$('sell').value=S.sell;
 $('sell').addEventListener('input',function(){S.sell=this.value;S.sellTouched=1;save();update()});
 [].forEach.call(document.querySelectorAll('[data-set]'),function(b){b.addEventListener('click',function(){var t=$(b.dataset.set);t.value=b.dataset.val;t.dispatchEvent(new Event('input'))})});
-var appBoxes=[].slice.call(document.querySelectorAll('#apps input'));
-if(S.apps)appBoxes.forEach(function(c,i){c.checked=!!S.apps[i]});
-appBoxes.forEach(function(c){c.addEventListener('change',function(){S.apps=appBoxes.map(function(x){return x.checked});save();update()})});
 
 
 var ICON={
@@ -491,13 +500,12 @@ function drawBuild(u,b,kw,load,fit){
   var h='<h4>'+(u&&b?'Awesome! Here\'s your home':'Your home on ZeroHero')+'</h4>'+
    tile('u',!!u,ICON.home(!!u),u?f1(u)+' kWh':'','your home needs a day')+
    tile('b',!!b,ICON.bat(!!b,pct),b?f1(b)+' kWh':'',b&&u?(pct>=1?'battery: enough for the night':'battery storage'):'battery storage')+
-   (own||(isV&&S.bind==='no')?'<a class="bt" href="'+L.sched+'" target="_blank" rel="noopener" style="text-decoration:none">'+ICON.app(true)+'<b class="sm2">Manufacturer\'s app</b><span>all 3 main savings</span><span class="tlink">Setup guides ›</span></a>':tile('br',!!S.brand,ICON.app(!!S.brand),isV?'GloBird\'s app':'', S.brand?S.brand+' · all features':'battery app'))+
-   tile('k',!!kw,ICON.kw(!!kw,kw?load<=kw:null,kw?load/kw:0),kw?f1(kw)+' kW':'',kw?'Your battery gives up to '+f1(kw)+' kW. You need about '+f1(load)+' kW at once'+(load>kw?'. Run one at a time.':'.'):'battery output');
+   (own||(isV&&S.bind==='no')?'<a class="bt" href="'+L.sched+'" target="_blank" rel="noopener" style="text-decoration:none">'+ICON.app(true)+'<b class="sm2">Manufacturer\'s app</b><span>all 3 main savings</span><span class="tlink">Setup guides ›</span></a>':tile('br',!!S.brand,ICON.app(!!S.brand),isV?'GloBird\'s app':'', S.brand?S.brand+' · all features':'battery app'));
   [].forEach.call(document.querySelectorAll('.build'),function(el){el.innerHTML=h});
-  shown.u=!!u;shown.b=!!b;shown.br=!!S.brand;shown.k=!!kw;
+  shown.u=!!u;shown.b=!!b;shown.br=!!S.brand;
 }
 function update(){
-  var u=num('usage'),b=num('bsize'),kw=num('kw'),sup=num('supply'),rate=num('rate');if(sup&&sup<5)sup*=100;if(rate&&rate<2)rate*=100;var a,isVpp=VPP_BRANDS.indexOf(S.brand)>=0,own=S.brand==='other'||S.brand==='unsure';
+  var u=num('usage'),b=num('bsize'),kw=null,load=0,a,isVpp=VPP_BRANDS.indexOf(S.brand)>=0,own=S.brand==='other'||S.brand==='unsure';
   var spare=null,fit=null,small=false;
   if(u&&b){var end=16+b/(u/24);spare=Math.max(0,b-u*16/24);fit=Math.ceil(u*16/24);small=b<fit}
   /* battery */
@@ -510,54 +518,40 @@ function update(){
   else if(isVpp&&S.bind){show(a,'<div class="choicebar"><span>✓ '+(S.bind==='yes'?'Binding to <strong>GloBird\'s app</strong>':'Using the <strong>manufacturer\'s app</strong>')+'</span><button type="button" class="change" id="chg">Change</button></div>');$('chg').onclick=openBind}
   else a.hidden=true;
   /* output */
-  var load=appBoxes.reduce(function(s,c){return s+(c.checked?parseFloat(c.value):0)},0);
-  a=$('a-output');
-  if(kw&&load>kw)show(a,'<p><strong>⚠ '+f1(load)+' kW is more than your '+f1(kw)+' kW.</strong> The extra comes from the grid. Run big appliances one at a time.</p>',true);
-  else a.hidden=true;
   /* savings */
   if(!S.sellTouched&&spare!=null)$('sell').value=Math.min(15,Math.floor(spare*2)/2);
-  var sell=parseFloat($('sell').value)||0,sellYear=sell*0.10*365,earn=365+sellYear;
+  var sell=parseFloat($('sell').value)||0,sellYear=sell*0.10*365;
   $('sell-v').textContent=f1(sell)+' kWh';
   $('sell-out').textContent='About '+money(sellYear)+' a year';
   $('sell-sum').textContent='you choose how much';
   var w=$('sell-warn');
   if(spare!=null&&sell>spare+0.01){var need=u*16/24;w.innerHTML='<strong>⚠ Careful: you may be selling too much.</strong> Selling '+f1(sell)+' kWh leaves '+f1(Math.max(0,b-sell))+' kWh, but your home needs about '+f1(need)+' kWh tonight, until your solar starts in the morning. The rest would come from the grid. '+(spare>=0.5?'Try '+f1(Math.floor(spare*2)/2)+' kWh or less.':'At your usage, it\'s best not to sell on most days.');w.hidden=false}else w.hidden=true;
-  $('earn-total').textContent=money(earn);
   /* home-first share diagram */
-  var R=kw||5,H=kw?Math.max(load,0.5):3,homeP=Math.min(H,R),gridP=Math.max(0,R-H),buy=Math.max(0,H-R),tot=R+buy;
+  var R=5,H=3,homeP=Math.min(H,R),gridP=Math.max(0,R-H),buy=Math.max(0,H-R),tot=R+buy;
   var X=function(v){return 10+v/tot*300};
   var sv='<svg class="diagram" viewBox="0 0 320 64" role="img" aria-label="Home first, then grid"><rect x="10" y="10" width="'+(X(homeP)-10)+'" height="26" rx="6" fill="#ec008c"/>'+(gridP>0?'<rect x="'+X(homeP)+'" y="10" width="'+(X(R)-X(homeP))+'" height="26" rx="6" fill="#fbae47"/>':'')+(buy>0?'<rect x="'+X(R)+'" y="10" width="'+(X(tot)-X(R))+'" height="26" rx="6" fill="#c9b3c0"/>':'')+
     '<text x="12" y="56" font-family="Figtree,sans-serif" font-weight="700" font-size="14" fill="#b8006d">🏠 Home '+f1(homeP)+' kW</text>'+(gridP>0?'<text x="308" y="54" text-anchor="end" font-family="Figtree,sans-serif" font-weight="700" font-size="14" fill="#8a4f00">Sold '+f1(gridP)+' kW</text>':'')+(buy>0?'<text x="308" y="54" text-anchor="end" font-family="Figtree,sans-serif" font-weight="700" font-size="14" fill="#6f5a66">From grid '+f1(buy)+' kW</text>':'')+'</svg>';
   $('share').innerHTML='<p><strong>Example:</strong> you set '+f1(R)+' kW and your home is using '+f1(H)+' kW.</p>'+sv+'<p>'+(buy>0?'Your home uses all '+f1(R)+' kW, so nothing is sold, and the extra '+f1(buy)+' kW comes from the grid.':gridP>0?'Your home gets '+f1(homeP)+' kW first. The other '+f1(gridP)+' kW is sold.':'Your home uses it all, so nothing is sold.')+'</p>';
   /* costs */
-  if(sup){var trickle=rate?0.3*365*rate/100:0;var net=sup/100*365+trickle-earn;$('cost-big').hidden=false;
-    if(net>0){$('cost-lbl').textContent='Likely yearly cost';$('cost-val').textContent=money(net);$('cost-sub').textContent='About '+money(net/12)+' a month'}
-    else{$('cost-lbl').textContent='Likely yearly result';$('cost-val').textContent=money(-net)+' ahead';$('cost-sub').textContent='Your earnings cover your supply charge'}}
-  if(sup){var d=function(n){return '$'+Math.abs(n).toLocaleString('en-AU',{minimumFractionDigits:2,maximumFractionDigits:2})};
-    var rows='<div><span>Supply charge<small>'+f1(sup)+'c × 365 days</small></span><span class="v">'+d(sup/100*365)+'</span></div>';
-    rows+=rate?'<div><span>Small grid trickle<small>0.3 kWh × 365 days × '+f1(rate)+'c</small></span><span class="v">'+d(trickle)+'</span></div>':'<div><span>Small grid trickle<small>Add your peak rate above</small></span><span class="v">–</span></div>';
-    rows+='<div><span>$1 a day, 6pm–9pm<small>$1 × 365 days</small></span><span class="v plus">−$365.00</span></div>';
-    rows+='<div><span>Selling at 10c<small>'+f1(sell)+' kWh × 10c × 365 days</small></span><span class="v plus">'+(sellYear>0?'−':'')+d(sellYear)+'</span></div>';
-    rows+='<div class="tot"><span><b>'+(net>0?'Yearly cost':'Ahead by')+'</b></span><span class="v">'+d(net)+'</span></div>';
-    $('ledger').innerHTML=rows;$('ledger').hidden=false}
-  else{$('cost-big').hidden=true;$('ledger').hidden=true}
   /* links */
   var gApp='<div class="grp'+(isVpp&&S.bind==='yes'?' mine':'')+'">'+(isVpp&&S.bind==='yes'?'<span class="badge">Your choice</span>':'')+'<h4>🔗 Bound to GloBird\'s app</h4>'+link(L.vpp,'Step 1 · Bind your battery','Join our VPP in GloBird\'s app')+link(L.app,'Step 2 · Watch the setup video','Set your times in GloBird\'s app')+'</div>';
   var gMan='<div class="grp'+(own||S.bind==='no'?' mine':'')+'">'+(own||S.bind==='no'?'<span class="badge">Your choice</span>':'')+'<h4>📱 Manufacturer\'s app</h4>'+link(L.sched,'Set your timer','Step-by-step instructions for many brands')+'</div>';
   var h=own?gMan:(S.bind==='no'?gMan+'<p class="small" style="color:var(--ink)"><strong>Changed your mind?</strong> You can bind any time:</p>'+gApp:isVpp?gApp+'<p class="small" style="color:var(--ink)"><strong>Changed your mind?</strong> You can use the manufacturer\'s app instead:</p>'+gMan:gApp+gMan);
+  $('ce-item').hidden=own||(isVpp&&S.bind==='no');
+  drawBuild(u,b,kw,load,fit||Math.ceil((u||0)*16/24)||1);
   $('links').innerHTML='<div class="links">'+h+'</div>';
 }
 
 var i=0;
 function validate(){var id=slides[i].dataset.id;
-  if(id==='usage'&&!num('usage')){$('e-usage').hidden=false;return false}
-  if(id==='battery'&&!num('bsize')){$('e-bsize').hidden=false;return false}
+  if(id==='home'&&!num('usage')){$('e-usage').hidden=false;return false}
+  if(id==='home'&&!num('bsize')){$('e-bsize').hidden=false;return false}
   $('e-usage').hidden=true;$('e-bsize').hidden=true;return true}
 function go(n,dir){if(n<0||n>=slides.length)return;i=n;slides.forEach(function(s,k){s.hidden=k!==i;s.classList.remove('enter')});
   var sl=slides[i];sl.style.setProperty('--dir',(dir<0?-24:24)+'px');void sl.offsetWidth;sl.classList.add('enter');
   $('count').textContent=(i+1)+' / '+slides.length;$('bar').style.width=((i+1)/slides.length*100)+'%';
   $('back').disabled=i===0;$('next').hidden=i===slides.length-1;
-  $('next').textContent=i===0?"Let's start":'Next';
+  var NX=['Next: Your home','Next: Selling power','Next: Your benefits','Next: Sign up'];$('next').textContent=(NX[i]||'Next')+' →';
   S.i=i;save();update();window.scrollTo(0,0)}
 $('next').addEventListener('click',function(){if(validate())go(i+1,1)});
 $('back').addEventListener('click',function(){go(i-1,-1)});
